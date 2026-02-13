@@ -1,7 +1,7 @@
 CC:=gcc
 
 INCLUDE_DIR:=./lib/
-TARGET:=main
+TARGET:=./build/main
 FILES:=./src/*.c
 
 SRC_DIR  = src
@@ -18,11 +18,16 @@ DEBUG:= -g
 
 
 all: $(TARGET)
-	$(CC) -I$(INCLUDE_DIR) $(FILES) -o $(OUTPUT)  $(OPT)
-obj:
-	$(CC)   --compile $(FILES)
-%.o: %.c
-	$(CC) -I$(INCLUDE_DIR) $(FLAGS) -c $< -o $@
+	# $(CC) -I$(INCLUDE_DIR) $(FILES) -o $(OUTPUT)  $(OPT)
+$(TARGET): $(OBJS)
+	 $(CC) $(OBJS) -o $@
+
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c | $(OBJ_DIR)
+	$(CC) -c $< $(FLAGS) -I$(INCLUDE_DIR) -o $@
+
+$(OBJ_DIR):
+	mkdir -p $(OBJ_DIR)
+
 no_opt:
 	$(CC) -I$(INCLUDE_DIR) $(FILES) -o $(OUTPUT) $(FLAGS) -O0
 
@@ -31,4 +36,4 @@ debug:
 
 
 clean:
-	rm -rf /build/*
+	rm -rf $(OBJ_DIR) $(TARGET)
