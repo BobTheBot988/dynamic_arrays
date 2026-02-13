@@ -1,0 +1,18 @@
+[
+  {
+    "file": "./src/main.c",
+    "arguments": [
+      "gcc",
+      "-I./lib/",
+      "./src/main.c",
+      "-o",
+      "./build/main",
+      "-Wall",
+      "-Wextra",
+      "-pedantic"
+    ],
+    "directory": "/home/robertodr/gits/dynamic_arrays",
+    "output": "./build/main"
+  }
+]
+
